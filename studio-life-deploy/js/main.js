@@ -1,264 +1,145 @@
-/* ==========================================================================
-   StudiLife+ — interações
-   Dependências opcionais (carregadas por CDN): GSAP, ScrollTrigger, Lenis.
-   Se alguma não carregar, a página continua funcionando sem a animação.
-   ========================================================================== */
-
+/* Dra. Karine Araújo | motion design no scroll (GSAP + ScrollTrigger + Lenis) */
 (function () {
-  "use strict";
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
-  document.documentElement.classList.add("js");
+  // Header muda ao rolar
+  const header = $('[data-header]');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  const hasGSAP = typeof window.gsap !== "undefined";
-  const hasST = hasGSAP && typeof window.ScrollTrigger !== "undefined";
-  const hasLenis = typeof window.Lenis !== "undefined";
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isDesktop = window.matchMedia("(min-width: 820px)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-
-  /* ------------------------------------------------------------------
-     1. Scroll suave (Lenis) sincronizado com o GSAP
-     ------------------------------------------------------------------ */
-  let lenis = null;
-  if (hasLenis && !reduceMotion) {
-    lenis = new window.Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
+  // Vídeos tocam só quando aparecem na tela
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else { v.pause(); }
     });
+  }, { threshold: 0.25 });
+  $$('video').forEach((v) => io.observe(v));
 
-    if (hasST) {
-      lenis.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (time) => {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      };
-      requestAnimationFrame(raf);
-    }
-
-    // âncoras internas com o scroll suave
-    document.querySelectorAll('a[href^="#"]').forEach((a) => {
-      const id = a.getAttribute("href");
-      if (id.length < 2) return;
-      a.addEventListener("click", (e) => {
-        const target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        lenis.scrollTo(target, { offset: -10 });
-      });
-    });
+  // Quebra o manifesto em palavras
+  const words = $('[data-words]');
+  if (words) {
+    words.innerHTML = words.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
   }
 
-  /* ------------------------------------------------------------------
-     2. Cabeçalho que ganha fundo ao rolar
-     ------------------------------------------------------------------ */
-  const header = document.querySelector("[data-header]");
-  const onScrollHeader = () => {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 40);
-  };
-  window.addEventListener("scroll", onScrollHeader, { passive: true });
-  onScrollHeader();
-
-  /* ------------------------------------------------------------------
-     3. Vídeos: tocam só quando visíveis + loop do vídeo 1 antes do
-        cartão final do CapCut (corte em 63.0 s).
-     ------------------------------------------------------------------ */
-  const video1 = document.getElementById("video-metodo");
-  const video2 = document.getElementById("video-equipamentos");
-  const LOOP_AT = 63.0; // segundos — antes da tela final do CapCut (~63–66 s)
-
-  if (video1) {
-    video1.addEventListener("timeupdate", () => {
-      if (video1.currentTime >= LOOP_AT - 0.05) {
-        video1.currentTime = 0;
-        video1.play().catch(() => {});
-      }
-    });
-  }
-
-  if ("IntersectionObserver" in window) {
-    const playObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const v = entry.target;
-          if (entry.isIntersecting) {
-            v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-    [video1, video2].forEach((v) => v && playObserver.observe(v));
-  } else {
-    [video1, video2].forEach((v) => v && v.play().catch(() => {}));
-  }
-
-  if (reduceMotion) {
-    [video1, video2].forEach((v) => v && v.pause());
-  }
-
-  /* ------------------------------------------------------------------
-     4. Animações de entrada (GSAP)
-     ------------------------------------------------------------------ */
-  if (hasGSAP && !reduceMotion) {
-    if (hasST) window.gsap.registerPlugin(window.ScrollTrigger);
-
-    // título do hero: cada linha sobe a partir da máscara
-    const heroLines = document.querySelectorAll(".hero__title .line");
-    window.gsap.from(heroLines, {
-      yPercent: 110,
-      duration: 1.3,
-      ease: "power4.out",
-      stagger: 0.12,
-      delay: 0.15,
-    });
-
-    // demais elementos marcados com data-reveal (exceto linhas do hero)
-    document.querySelectorAll("[data-reveal]").forEach((el) => {
-      if (el.closest(".hero__title")) return;
-      const fromHero = el.closest(".hero") !== null;
-      window.gsap.from(el, {
-        opacity: 0,
-        y: 36,
-        duration: 1.2,
-        ease: "power3.out",
-        delay: fromHero ? 0.5 : 0,
-        scrollTrigger: fromHero
-          ? undefined
-          : { trigger: el, start: "top 88%", toggleActions: "play none none none" },
-      });
-    });
-
-    // arco do hero: revela com um leve "respirar" de escala
-    const arch = document.querySelector(".hero__media .arch");
-    if (arch) {
-      window.gsap.fromTo(
-        arch,
-        { clipPath: "inset(18% 12% 8% 12% round 999px 999px 28px 28px)" },
-        {
-          clipPath: "inset(0% 0% 0% 0% round 999px 999px 28px 28px)",
-          duration: 1.8,
-          ease: "power3.inOut",
-          delay: 0.25,
-        }
-      );
-    }
-
-    if (hasST) {
-      // parallax suave dos vídeos dentro das molduras
-      window.gsap.utils.toArray(".arch__video").forEach((v) => {
-        window.gsap.to(v, {
-          yPercent: 6,
-          ease: "none",
-          scrollTrigger: {
-            trigger: v.closest(".arch"),
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------------
-     5. Seção 2 — scrollytelling: linhas-mola, respiração e pilares
-     ------------------------------------------------------------------ */
-  const method = document.querySelector('[data-section="method"]');
-  const pillars = Array.from(document.querySelectorAll("[data-pillar]"));
-
-  const setActivePillar = (idx) => {
-    pillars.forEach((p, i) => p.classList.toggle("is-active", i === idx));
+  const showAll = () => {
+    $$('.manifesto__text .w').forEach((w) => (w.style.opacity = 1));
+    const line = $('.steps__line path');
+    if (line) line.style.strokeDashoffset = 0;
   };
 
-  if (!isDesktop || reduceMotion) {
-    // mobile e movimento reduzido: todos os pilares visíveis, sem pin
-    pillars.forEach((p) => p.classList.add("is-active"));
-  } else if (hasGSAP && hasST && method) {
-    setActivePillar(0);
+  if (reduce || !window.gsap || !window.ScrollTrigger) { showAll(); return; }
 
-    const springs = document.querySelectorAll(".spring");
-    const breaths = document.querySelectorAll(".breath");
+  gsap.registerPlugin(ScrollTrigger);
 
-    // linhas-mola se desenham conforme o usuário rola
-    window.gsap.fromTo(
-      springs,
-      { strokeDashoffset: 1 },
-      {
-        strokeDashoffset: 0,
-        ease: "none",
-        stagger: 0.08,
-        scrollTrigger: { trigger: method, start: "top top", end: "bottom bottom", scrub: 1.2 },
-      }
-    );
-
-    // as linhas deslizam em direções opostas, como o alongamento de uma mola
-    window.gsap.to(".spring--a", {
-      x: -90,
-      ease: "none",
-      scrollTrigger: { trigger: method, start: "top top", end: "bottom bottom", scrub: 1.5 },
-    });
-    window.gsap.to(".spring--b", {
-      x: 110,
-      ease: "none",
-      scrollTrigger: { trigger: method, start: "top top", end: "bottom bottom", scrub: 1.5 },
-    });
-
-    // círculos de "respiração": expandem e contraem em loop suave
-    window.gsap.to(breaths, {
-      scale: 1.22,
-      transformOrigin: "50% 50%",
-      duration: 4.5,
-      ease: "sine.inOut",
-      yoyo: true,
-      repeat: -1,
-      stagger: 0.6,
-    });
-
-    // progresso da seção decide o pilar ativo (4 faixas iguais)
-    window.ScrollTrigger.create({
-      trigger: method,
-      start: "top top",
-      end: "bottom bottom",
-      onUpdate: (self) => {
-        const idx = Math.min(pillars.length - 1, Math.floor(self.progress * pillars.length));
-        setActivePillar(idx);
-      },
-    });
+  // Rolagem suave
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const target = $(a.getAttribute('href'));
+      if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -60 }); }
+    }));
   }
 
-  /* ------------------------------------------------------------------
-     6. Botões magnéticos (apenas com ponteiro fino)
-     ------------------------------------------------------------------ */
-  if (hasGSAP && finePointer && !reduceMotion) {
-    document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-      const strength = 0.28;
-      const xTo = window.gsap.quickTo(btn, "x", { duration: 0.6, ease: "power3.out" });
-      const yTo = window.gsap.quickTo(btn, "y", { duration: 0.6, ease: "power3.out" });
+  // Barra de progresso
+  gsap.to('[data-progress]', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 
-      btn.addEventListener("mousemove", (e) => {
+  // HERO: entrada
+  const intro = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.3 } });
+  intro
+    .from('.hero .eyebrow', { y: 20, opacity: 0, duration: .9 })
+    .from('.hero__title .line > *', { yPercent: 110, stagger: .12 }, '-=.6')
+    .from('[data-hero-arch]', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 22px 22px)', duration: 1.6 }, '-=1.2')
+    .from('[data-hero-arch] img', { scale: 1.25, duration: 2 }, '<')
+    .from('.spine__arc', { strokeDasharray: 1, strokeDashoffset: 1, duration: 2, ease: 'power2.inOut' }, '<.2')
+    .from('.spine__dots circle', { scale: 0, transformOrigin: 'center', stagger: .06, duration: .6, ease: 'back.out(3)' }, '<.3')
+    .from('.hero [data-fade]', { y: 30, opacity: 0, stagger: .12, duration: 1 }, '-=1.4');
+
+  gsap.to('.spine__dots circle', { opacity: .8, stagger: { each: .12, repeat: -1, yoyo: true }, duration: .9, ease: 'sine.inOut', delay: 2.2 });
+
+  // HERO: ao rolar, a foto sobe e o texto sai
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.hero__text', { y: -120, opacity: 0, ease: 'none' }, 0)
+    .to('[data-hero-arch]', { y: -80, scale: .92, ease: 'none' }, 0)
+    .to('.spine', { y: -160, rotate: 8, ease: 'none' }, 0)
+    .to('.badge', { y: -200, ease: 'none' }, 0);
+
+  // Elementos que surgem
+  $$('[data-fade]').forEach((el) => {
+    if (el.closest('.hero')) return;
+    gsap.from(el, { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+  $$('[data-stagger]').forEach((list) => {
+    gsap.from(list.children, { y: 40, opacity: 0, stagger: .12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: list, start: 'top 85%' } });
+  });
+
+  // MANIFESTO: palavras acendem conforme rola
+  gsap.to('.manifesto__text .w', {
+    opacity: 1, stagger: .1, ease: 'none',
+    scrollTrigger: { trigger: '.manifesto', start: 'top 70%', end: 'bottom 70%', scrub: true }
+  });
+  gsap.fromTo('.manifesto__mark', { scale: .8, rotate: -10 }, { scale: 1.15, rotate: 6, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  const mm = gsap.matchMedia();
+
+  // TRATAMENTOS: rolagem horizontal fixada (desktop)
+  mm.add('(min-width: 901px)', () => {
+    const track = $('[data-track]');
+    const distance = () => track.scrollWidth - window.innerWidth;
+    gsap.to(track, {
+      x: () => -distance(), ease: 'none',
+      scrollTrigger: { trigger: '.treatments__pin', start: 'top top', end: () => '+=' + distance(), pin: true, scrub: 1, invalidateOnRefresh: true }
+    });
+    gsap.from('.card', { y: 60, opacity: 0, stagger: .08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.treatments', start: 'top 70%' } });
+  });
+  mm.add('(max-width: 900px)', () => {
+    gsap.from('.treatments__head > *', { y: 30, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.treatments', start: 'top 80%' } });
+  });
+
+  // Parallax nas fotos e vídeos
+  $$('[data-parallax]').forEach((el) => {
+    const media = el.querySelector('img, video') || el;
+    gsap.fromTo(media, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  gsap.from('.about .portrait', { clipPath: 'inset(20% 20% 20% 20% round 22px)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.about', start: 'top 75%' } });
+
+  // COMO FUNCIONA: linha desenha
+  gsap.to('.steps__line path', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.steps__wrap', start: 'top 80%', end: 'bottom 55%', scrub: true } });
+
+  // STUDIO LIFE+: o vídeo cresce até ocupar a tela
+  mm.add({ desktop: '(min-width: 901px)', mobile: '(max-width: 900px)' }, (ctx) => {
+    const { desktop } = ctx.conditions;
+    gsap.set('.studio__overlay > *', { opacity: 0, y: 30 });
+    gsap.timeline({ scrollTrigger: { trigger: '.studio__pin', start: 'top top', end: '+=160%', pin: true, scrub: 1 } })
+      .fromTo('[data-studio-frame]',
+        { width: desktop ? '34vw' : '78vw', height: desktop ? '70vh' : '62vh', borderRadius: 32 },
+        { width: '100vw', height: '100vh', borderRadius: 0, ease: 'power2.inOut', duration: 1 })
+      .to('.studio__overlay > *', { opacity: 1, y: 0, stagger: .12, duration: .5, ease: 'power2.out' }, '-=.15');
+  });
+
+  // CONVITE: título cresce
+  gsap.fromTo('[data-scale]', { scale: .86, opacity: .3 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.invite', start: 'top 85%', end: 'top 30%', scrub: true } });
+  gsap.fromTo('.invite__mark', { rotate: -20, scale: .8 }, { rotate: 10, scale: 1.1, ease: 'none', scrollTrigger: { trigger: '.invite', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // Botões magnéticos (só com mouse)
+  if (window.matchMedia('(hover: hover)').matches) {
+    $$('[data-magnetic]').forEach((btn) => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: .5, ease: 'power3.out' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: .5, ease: 'power3.out' });
+      btn.addEventListener('mousemove', (e) => {
         const r = btn.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2);
-        const dy = e.clientY - (r.top + r.height / 2);
-        xTo(dx * strength);
-        yTo(dy * strength);
+        xTo((e.clientX - r.left - r.width / 2) * .25);
+        yTo((e.clientY - r.top - r.height / 2) * .35);
       });
-      btn.addEventListener("mouseleave", () => {
-        xTo(0);
-        yTo(0);
-      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
     });
   }
 
-  // recalcula as posições do ScrollTrigger quando as fontes/vídeos carregam
-  if (hasST) {
-    window.addEventListener("load", () => window.ScrollTrigger.refresh());
-  }
+  window.addEventListener('load', () => ScrollTrigger.refresh());
 })();

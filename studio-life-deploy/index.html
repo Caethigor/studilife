@@ -3,189 +3,233 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudiLife+ — Pilates & Fisioterapia | Dra. Karine Araújo</title>
-  <meta name="description" content="Pilates Clínico e Fisioterapia com acompanhamento individualizado. Respiração, controle, presença e movimento com propósito, com a Dra. Karine Araújo.">
-  <meta name="theme-color" content="#F8F7F4">
+  <title>Dra. Karine Araújo | Fisioterapia e Pilates</title>
+  <meta name="description" content="Fisioterapia e Pilates com avaliação individual e acompanhamento próximo. Dra. Karine Araújo, fisioterapeuta, CREFITO 372677-F, pós-graduada em Gerontologia e Ergonomia.">
+  <meta name="theme-color" content="#4B95B2">
+  <meta property="og:title" content="Dra. Karine Araújo | Fisioterapia e Pilates">
+  <meta property="og:description" content="Reabilitação, alívio da dor e qualidade de vida, com um plano feito para você.">
+  <meta property="og:image" content="assets/karine-hero.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Josefin+Sans:wght@300;400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- ============================================================
-       SEÇÃO 1 — HERO IMERSIVO & IDENTIDADE
-       ============================================================ -->
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
   <header class="site-header" data-header>
-    <a href="#inicio" class="brand" aria-label="StudiLife+ — início">
-      <img src="assets/logo-studiolife.png" alt="StudiLife+ | Pilates &amp; Fisioterapia" width="1216" height="417">
+    <a href="#inicio" class="brand" aria-label="Karine Araújo Fisioterapeuta, início">
+      <img src="assets/logo-karine.png" alt="Karine Araújo Fisioterapeuta" width="900" height="334">
     </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#studio">Studio Life+</a>
+    </nav>
+    <a href="https://wa.me/5531983921405" class="btn btn--small" data-whatsapp-cta="true">Agendar avaliação</a>
   </header>
 
   <main>
-    <section class="hero" id="inicio" data-section="hero">
-      <div class="hero__text">
-        <p class="eyebrow" data-reveal>Pilates Clínico &amp; Fisioterapia</p>
-        <h1 class="hero__title" data-reveal>
-          <span class="line">Respiração.</span>
-          <span class="line">Controle.</span>
-          <span class="line">Presença.</span>
-          <em class="line">Movimento com propósito.</em>
-        </h1>
-        <p class="hero__lead" data-reveal>
-          Acompanhamento individualizado para coluna, postura, fortalecimento profundo e mobilidade. Cada corpo tem a sua história, e o seu plano começa por ela.
-        </p>
 
-        <a href="https://wa.me/5531983921405" class="btn btn--primary" data-magnetic data-whatsapp-cta="true" data-reveal>
-          <span>Fale com a Dra. Karine</span>
-          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-        </a>
-      </div>
-
-      <div class="hero__media" data-reveal>
-        <div class="arch">
-          <video
-            id="video-metodo"
-            class="arch__video"
-            src="assets/video-1-metodo.mp4"
-            muted
-            playsinline
-            loop
-            preload="auto"
-            aria-label="Demonstração do método StudiLife+ no Reformer"></video>
+    <!-- 1. HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow" data-split>Fisioterapia &amp; Pilates · CREFITO 372677-F</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Movimento sem dor</span></span>
+            <span class="line"><span>começa com o</span></span>
+            <span class="line"><em>cuidado certo.</em></span>
+          </h1>
+          <p class="hero__lead" data-fade>
+            Sou a Dra. Karine Araújo, fisioterapeuta. Avalio o seu caso com atenção e monto um plano de tratamento para você recuperar o movimento, aliviar a dor e voltar à sua rotina com segurança.
+          </p>
+          <div class="hero__actions" data-fade>
+            <a href="https://wa.me/5531983921405" class="btn btn--primary" data-magnetic data-whatsapp-cta="true">
+              <span>Agendar minha avaliação</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#tratamentos" class="link">Ver tratamentos</a>
+          </div>
         </div>
-        <span class="hero__caption" aria-hidden="true">Reformer &middot; StudiLife+</span>
-      </div>
 
-      <a href="#metodo" class="hero__scroll" aria-label="Rolar para o método">
-        <span>Descubra o método</span>
-        <i aria-hidden="true"></i>
-      </a>
+        <div class="hero__media">
+          <svg class="spine" viewBox="0 0 200 520" aria-hidden="true">
+            <path class="spine__arc" pathLength="1" d="M60 10 C 210 120, 210 400, 60 510"/>
+            <g class="spine__dots">
+              <circle cx="78" cy="40" r="5"/><circle cx="104" cy="80" r="6"/><circle cx="124" cy="124" r="7"/>
+              <circle cx="138" cy="172" r="7"/><circle cx="146" cy="222" r="8"/><circle cx="148" cy="272" r="8"/>
+              <circle cx="144" cy="322" r="7"/><circle cx="134" cy="370" r="7"/><circle cx="118" cy="416" r="6"/>
+              <circle cx="96" cy="458" r="5"/><circle cx="72" cy="492" r="4"/>
+            </g>
+          </svg>
+          <div class="arch" data-hero-arch>
+            <img src="assets/karine-hero.jpg" alt="Dra. Karine Araújo de jaleco" width="900" height="1350">
+          </div>
+          <div class="badge" data-fade>
+            <strong>Pós-graduada</strong>
+            <span>Gerontologia e Ergonomia</span>
+          </div>
+        </div>
+      </div>
+      <a href="#manifesto" class="hero__scroll" aria-label="Rolar para baixo"><i aria-hidden="true"></i></a>
     </section>
 
-    <!-- ============================================================
-         SEÇÃO 2 — A EXPERIÊNCIA & PILARES DO MÉTODO (SCROLLYTELLING)
-         ============================================================ -->
-    <section class="method" id="metodo" data-section="method">
-      <div class="method__sticky">
-        <svg class="method__lines" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path class="spring spring--a" pathLength="1" d="M-40 880 C 220 720, 360 1040, 600 880 S 980 720, 1240 900" />
-          <path class="spring spring--b" pathLength="1" d="M-40 420 C 260 300, 420 560, 640 420 S 1000 260, 1240 430" />
-          <path class="spring spring--c" pathLength="1" d="M120 -40 C 260 260, 80 520, 260 760 S 420 1160, 300 1240" />
-          <circle class="breath" cx="960" cy="640" r="120" />
-          <circle class="breath breath--small" cx="960" cy="640" r="70" />
-        </svg>
+    <!-- 2. MANIFESTO -->
+    <section class="manifesto" id="manifesto">
+      <img class="manifesto__mark" src="assets/monograma-ka.png" alt="" aria-hidden="true" width="700" height="673">
+      <p class="manifesto__text" data-words>
+        Meu trabalho é transformar incapacidades em possibilidades. Cada avaliação, cada exercício e cada retorno têm um objetivo claro: que você volte a se movimentar com confiança.
+      </p>
+    </section>
 
-        <div class="method__grid">
-          <div class="method__media">
-            <div class="arch arch--wide">
-              <video
-                id="video-equipamentos"
-                class="arch__video"
-                src="assets/video-2-equipamentos.mp4"
-                muted
-                playsinline
-                loop
-                preload="metadata"
-                aria-label="Controle, equilíbrio na bola e mobilidade no Cadillac"></video>
-            </div>
-          </div>
-
-          <div class="method__content">
-            <p class="eyebrow" data-reveal>A experiência</p>
-            <h2 class="section-title" data-reveal>Um método que começa pela <em>respiração.</em></h2>
-            <p class="method__intro" data-reveal>
-              Do Cadillac ao Reformer, do Chair ao Barrel, cada aparelho de madeira serve a um objetivo: sentir o corpo por dentro e movê-lo com intenção.
-            </p>
-
-            <ol class="pillars" data-pillars>
-              <li class="pillar is-active" data-pillar="0">
-                <span class="pillar__num">01</span>
-                <div>
-                  <h3>Respiração</h3>
-                  <p>O ponto de partida. O ar organiza a postura e acalma o movimento.</p>
-                </div>
-              </li>
-              <li class="pillar" data-pillar="1">
-                <span class="pillar__num">02</span>
-                <div>
-                  <h3>Controle</h3>
-                  <p>Força profunda com precisão, do centro do corpo para fora.</p>
-                </div>
-              </li>
-              <li class="pillar" data-pillar="2">
-                <span class="pillar__num">03</span>
-                <div>
-                  <h3>Presença</h3>
-                  <p>Atenção ao gesto. Cada repetição é percebida, não apenas executada.</p>
-                </div>
-              </li>
-              <li class="pillar" data-pillar="3">
-                <span class="pillar__num">04</span>
-                <div>
-                  <h3>Movimento com propósito</h3>
-                  <p>Cada exercício tem uma razão clínica e um objetivo para a sua rotina.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
+    <!-- 3. TRATAMENTOS (scroll horizontal) -->
+    <section class="treatments" id="tratamentos">
+      <div class="treatments__pin">
+        <div class="treatments__head">
+          <p class="eyebrow">Como posso ajudar</p>
+          <h2 class="section-title">Tratamentos para cada <em>fase da vida.</em></h2>
+        </div>
+        <div class="treatments__track" data-track>
+          <article class="card">
+            <span class="card__num">01</span>
+            <h3>Coluna e hérnia de disco</h3>
+            <p>Alívio da dor lombar e cervical, controle de crises e fortalecimento para que a dor não volte.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">02</span>
+            <h3>Joelho, ombro e quadril</h3>
+            <p>Reabilitação de lesões, entorses e desgastes, com retorno gradual às atividades do dia a dia.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">03</span>
+            <h3>Tendinites, bursites e LER</h3>
+            <p>Tratamento das inflamações causadas por esforço repetitivo e orientação para proteger o corpo no trabalho.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">04</span>
+            <h3>Pós-operatório</h3>
+            <p>Recuperação mais segura depois da cirurgia, recuperando força, mobilidade e independência.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">05</span>
+            <h3>Fisioterapia para a pessoa idosa</h3>
+            <p>Equilíbrio, força e prevenção de quedas, com o olhar da Gerontologia para envelhecer com autonomia.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">06</span>
+            <h3>Postura e ergonomia</h3>
+            <p>Correção postural e ajustes na rotina de quem passa horas sentado ou em pé.</p>
+          </article>
+          <article class="card card--accent">
+            <span class="card__num">07</span>
+            <h3>Pilates clínico</h3>
+            <p>Exercícios orientados pela Fisioterapia para fortalecer, alongar e prevenir lesões.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         SEÇÃO 3 — DRA. KARINE ARAÚJO (AUTORIDADE & ACOLHIMENTO)
-         ============================================================ -->
-    <section class="doctor" id="dra-karine" data-section="doctor">
-      <div class="doctor__media" data-reveal>
-        <figure class="portrait">
-          <img src="assets/karine-araujo.jpg" alt="Dra. Karine Araújo, do StudiLife+" width="1000" height="1000" loading="lazy">
-          <figcaption>Dra. Karine Araújo</figcaption>
+    <!-- 4. SOBRE -->
+    <section class="about" id="sobre">
+      <div class="about__media">
+        <figure class="portrait" data-parallax>
+          <img src="assets/karine-sobre.jpg" alt="Dra. Karine Araújo, fisioterapeuta" width="900" height="1350" loading="lazy">
         </figure>
       </div>
-
-      <div class="doctor__text">
-        <p class="eyebrow" data-reveal>Quem conduz</p>
-        <h2 class="section-title" data-reveal>Dra. Karine Araújo</h2>
-        <p class="doctor__body" data-reveal>
-          Olhar clínico da Fisioterapia aliado ao Pilates individualizado. No StudiLife+, a avaliação vem antes de qualquer exercício, e o plano é ajustado ao seu corpo e à sua evolução.
+      <div class="about__text">
+        <p class="eyebrow" data-fade>Quem vai cuidar de você</p>
+        <h2 class="section-title" data-fade>Dra. Karine Araújo</h2>
+        <p class="about__body" data-fade>
+          Sou fisioterapeuta e acredito que um bom tratamento começa por ouvir. Antes de qualquer exercício, entendo a sua história, a sua dor e os seus objetivos. A partir daí, o plano é ajustado à sua evolução, sessão a sessão.
         </p>
-        <p class="doctor__body" data-reveal>
-          Escuta ativa, orientação clara e um ritmo que respeita o seu tempo. Sem promessas milagrosas: um cuidado construído passo a passo, com você.
+        <p class="about__body" data-fade>
+          Meu foco é reabilitação, prevenção e alívio da dor, sempre com explicações claras sobre o que estamos fazendo e por quê.
         </p>
-
-        <a href="https://wa.me/5531983921405" class="btn btn--ghost" data-magnetic data-whatsapp-cta="true" data-reveal>
-          <span>Fale com a Dra. Karine</span>
-          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-        </a>
+        <ul class="creds" data-stagger>
+          <li><strong>CREFITO 372677-F</strong><span>Fisioterapeuta registrada</span></li>
+          <li><strong>Pós-graduação</strong><span>Gerontologia e Ergonomia</span></li>
+          <li><strong>Pilates clínico</strong><span>Exercício com finalidade terapêutica</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============================================================
-         SEÇÃO 4 — CONVITE FINAL & RODAPÉ MINIMALISTA
-         ============================================================ -->
-    <section class="invite" id="convite" data-section="invite">
-      <div class="invite__inner">
-        <p class="eyebrow" data-reveal>Primeiro passo</p>
-        <h2 class="invite__title" data-reveal>Seu corpo merece uma avaliação feita para você.</h2>
-        <p class="invite__lead" data-reveal>
-          Converse com a Dra. Karine, entenda por onde começar e siga no seu ritmo, com acolhimento e um plano pensado para a sua rotina.
-        </p>
+    <!-- 5. COMO FUNCIONA -->
+    <section class="steps" id="como-funciona">
+      <p class="eyebrow" data-fade>Como funciona</p>
+      <h2 class="section-title" data-fade>Do primeiro contato à <em>sua evolução.</em></h2>
+      <div class="steps__wrap">
+        <svg class="steps__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M0 10 H1000"/>
+        </svg>
+        <ol class="steps__list" data-stagger>
+          <li><span>1</span><h3>Avaliação</h3><p>Conversa, testes e exame físico para entender a causa da dor ou da limitação.</p></li>
+          <li><span>2</span><h3>Plano individual</h3><p>Objetivos definidos com você e um tratamento pensado para o seu caso.</p></li>
+          <li><span>3</span><h3>Acompanhamento</h3><p>Reavaliações periódicas para medir a evolução e ajustar o que for preciso.</p></li>
+        </ol>
+      </div>
+    </section>
 
-        <a href="https://wa.me/5531983921405" class="btn btn--dark" data-magnetic data-whatsapp-cta="true" data-reveal>
-          <span>Fale com a Dra. Karine</span>
-          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    <!-- 6. STUDIO LIFE+ (vídeo que expande) -->
+    <section class="studio" id="studio">
+      <div class="studio__pin">
+        <div class="studio__frame" data-studio-frame>
+          <video class="studio__bg" src="assets/studio-life.mp4" poster="assets/studio-life-poster.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+          <video class="studio__video" src="assets/studio-life.mp4" poster="assets/studio-life-poster.jpg" muted playsinline loop preload="metadata" aria-label="Tour pelo Studio Life+"></video>
+          <div class="studio__overlay">
+            <img class="studio__logo" src="assets/logo-studiolife.jpg" alt="Studio Life+ Pilates e Fisioterapia" width="900" height="566" loading="lazy">
+            <h2 class="studio__title">Onde o cuidado acontece</h2>
+            <p class="studio__lead">Os atendimentos são realizados no Studio Life+, um espaço amplo, iluminado e equipado para Fisioterapia e Pilates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PILATES NO STUDIO LIFE+ -->
+    <section class="pilates">
+      <div class="pilates__text">
+        <p class="eyebrow eyebrow--green" data-fade>Pilates no Studio Life+</p>
+        <h2 class="section-title" data-fade>Aparelhos completos para um <em>treino seguro.</em></h2>
+        <p class="pilates__body" data-fade>
+          Reformer, Cadillac, Chair e Barrel permitem adaptar cada exercício ao seu momento, do início da reabilitação ao fortalecimento avançado. As aulas são acompanhadas de perto, com atenção à execução de cada movimento.
+        </p>
+        <ul class="tags" data-stagger>
+          <li>Reformer</li><li>Cadillac</li><li>Chair</li><li>Barrel</li><li>Bola e acessórios</li>
+        </ul>
+      </div>
+      <div class="pilates__media" data-parallax>
+        <video class="pilates__video" src="assets/video-1-metodo.mp4" poster="assets/metodo-poster.jpg" muted playsinline loop preload="metadata" aria-label="Exercício de Pilates no Reformer"></video>
+      </div>
+    </section>
+
+    <!-- 8. CONVITE FINAL -->
+    <section class="invite" id="contato">
+      <div class="invite__inner">
+        <img class="invite__mark" src="assets/monograma-ka.png" alt="" aria-hidden="true" width="700" height="673" loading="lazy">
+        <h2 class="invite__title" data-scale>Seu corpo merece um plano feito para você.</h2>
+        <p class="invite__lead" data-fade>Agende a sua avaliação e descubra por onde começar o seu tratamento.</p>
+        <a href="https://wa.me/5531983921405" class="btn btn--light" data-magnetic data-whatsapp-cta="true" data-fade>
+          <span>Agendar pelo WhatsApp</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
 
       <footer class="site-footer">
-        <p class="site-footer__brand">StudiLife+ <span>|</span> Pilates &amp; Fisioterapia</p>
-        <p class="site-footer__copy">&copy; 2026 StudiLife+. Todos os direitos reservados.</p>
+        <img src="assets/logo-karine-azul.jpg" alt="Karine Araújo Fisioterapeuta" width="900" height="357" loading="lazy">
+        <div class="site-footer__links">
+          <a href="https://www.instagram.com/karinearaujo.fisio/" target="_blank" rel="noopener">@karinearaujo.fisio</a>
+          <a href="https://wa.me/5531983921405" data-whatsapp-cta="true">(31) 98392-1405</a>
+        </div>
+        <p class="site-footer__copy">Dra. Karine Araújo · Fisioterapeuta · CREFITO 372677-F · Atendimentos no Studio Life+</p>
       </footer>
     </section>
   </main>
+
+  <a href="https://wa.me/5531983921405" class="wa-float" aria-label="Falar no WhatsApp" data-whatsapp-cta="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5 0a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </a>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
