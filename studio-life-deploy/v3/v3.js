@@ -69,14 +69,29 @@
     .from('[data-hero-hint]', { opacity: 0, y: 20, duration: .8 }, '-=.6');
 
   // 2. HERO fixado: a foto vira cartão e o texto de apoio aparece
-  gsap.timeline({ scrollTrigger: { trigger: '.hero__pin', start: 'top top', end: '+=140%', pin: true, scrub: 1, anticipatePin: 1 } })
+  // O cartão da foto termina sempre ACIMA do texto: a altura é calculada pelo tamanho real do texto em cada celular
+  let heroApertado = false;
+  const heroClip = () => {
+    const pin = $('.hero__pin'), next = $('[data-hero-next]');
+    const H = pin.offsetHeight, W = pin.offsetWidth;
+    const textoTopo = next.offsetTop;               // onde o texto começa
+    const topo = Math.max(72, H * 0.09);            // abaixo do cabeçalho
+    let base = H - textoTopo + 20;                  // 20px de respiro entre foto e texto
+    const minCard = 140;                            // a foto nunca fica menor que isso
+    heroApertado = H - topo - base < minCard;      // tela pequena + letra grande: não cabe foto e texto
+    if (heroApertado) base = H - topo - minCard;
+    const lado = W >= 900 ? W * 0.34 : W * 0.07;
+    return `inset(${Math.round(topo)}px ${Math.round(lado)}px ${Math.round(base)}px ${Math.round(lado)}px round 28px)`;
+  };
+  gsap.timeline({ scrollTrigger: { trigger: '.hero__pin', start: 'top top', end: '+=140%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } })
     .to('[data-hero-hint]', { opacity: 0, duration: .1 }, 0)
     .to('.hero__copy', { y: -60, opacity: 0, duration: .35 }, 0)
     .to('.hero__shade', { opacity: 0, duration: .4 }, .1)
-    .to('[data-hero-photo]', { clipPath: window.innerWidth >= 900 ? 'inset(10% 34% 33% 34% round 28px)' : 'inset(9% 7% 50% 7% round 28px)', duration: .7, ease: 'power2.inOut' }, .1)
+    .to('[data-hero-photo]', { clipPath: heroClip, duration: .7, ease: 'power2.inOut' }, .1)
     .to('[data-hero-photo] img', { scale: 1.08, duration: .7 }, .1)
+    .to('[data-hero-photo]', { opacity: () => (heroApertado ? 0 : 1), duration: .2 }, .5)
     .to('[data-hero-next]', { autoAlpha: 1, duration: .01 }, .55)
-    .from('[data-hero-next] > *', { y: 40, opacity: 0, stagger: .08, duration: .3 }, .55);
+    .fromTo('[data-hero-next] > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: .08, duration: .3 }, .55);
 
   // 3. FAIXAS: andam sozinhas e aceleram com a rolagem
   $$('[data-marquee]').forEach((row) => {

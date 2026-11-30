@@ -71,6 +71,12 @@ em { font-family: var(--serif); font-style: italic; font-weight: 600; color: var
 .hero__hint i { width: 2px; height: 34px; background: linear-gradient(#fff, transparent); animation: hint 1.6s var(--ease) infinite; transform-origin: top; }
 @keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
+@media (max-height: 700px) {
+  .hero__next { gap: .7rem; bottom: 2.2rem; }
+  .hero__lead { font-size: .9rem; line-height: 1.45; }
+  .hero__next .btn { padding: .85rem 1.2rem; }
+}
+
 /* Faixa */
 .marquee { margin-top: 1.5rem; background: var(--blue); color: #fff; padding: 1.1rem 0; overflow: hidden; display: grid; gap: .5rem; }
 .marquee__row { display: flex; gap: 1.2rem; width: max-content; white-space: nowrap; font-weight: 800; font-size: clamp(1.4rem, 6vw, 2.4rem); letter-spacing: -0.02em; will-change: transform; }
